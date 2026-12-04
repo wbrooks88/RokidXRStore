@@ -2,13 +2,13 @@
 # Builds XRStore.apk signed with the release key and creates a DRAFT GitHub release
 # (publish it on GitHub after checking it).
 #   tools/release.sh 1.0
-# The key lives outside the repository: $XRSTORE_KEYSTORE (default
-# ~/Source/RokidXRStore-release-key/xrstore-release.p12), password in the macOS Keychain under
+# The key stays out of git: $XRSTORE_KEYSTORE (default .scratch/release-key/xrstore-release.p12,
+# git-ignored through ~/.gitignore_global), password in the macOS Keychain under
 # "rokidxrstore-release". Every update must be signed with this same key; back it up.
 set -e
 cd "$(dirname "$0")/.."
 VERSION=${1:?usage: tools/release.sh <version>}
-export XRSTORE_KEYSTORE=${XRSTORE_KEYSTORE:-$HOME/Source/RokidXRStore-release-key/xrstore-release.p12}
+export XRSTORE_KEYSTORE=${XRSTORE_KEYSTORE:-$(pwd)/.scratch/release-key/xrstore-release.p12}
 export XRSTORE_KEYSTORE_PASS=$(security find-generic-password -w -s rokidxrstore-release)
 grep -q "android:versionName=\"$VERSION\"" app/AndroidManifest.xml \
 	|| { echo "app/AndroidManifest.xml versionName isn't $VERSION"; exit 1; }
